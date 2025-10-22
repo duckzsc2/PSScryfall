@@ -1,7 +1,7 @@
 # PSScryfall Advanced Examples
 # This script shows more advanced usage patterns of the PSScryfall module
 
-Import-Module .\PSScryfall -Force
+Import-Module ".\src\PSScryfall" -Force
 
 Write-Host "PSScryfall Advanced Examples" -ForegroundColor Green
 Write-Host "===========================" -ForegroundColor Green
@@ -9,11 +9,11 @@ Write-Host "===========================" -ForegroundColor Green
 # Example 1: Find all planeswalkers from recent sets
 Write-Host "`n1. Finding planeswalkers from recent sets..." -ForegroundColor Cyan
 try {
-    $planeswalkers = Search-ScryfallCard -Query "t:planeswalker set>=dom" -Order "released" -Dir "desc"
+    $planeswalkers = Search-ScryfallCard -Query "t:planeswalker set:dom" -Order "released" -Dir "desc"
     Write-Host "Found $($planeswalkers.data.Count) planeswalkers from Dominaria onwards" -ForegroundColor Green
     
     foreach ($pw in $planeswalkers.data[0..4]) {
-        Write-Host "  • $($pw.name) ($($pw.set_name))" -ForegroundColor Gray
+        Write-Host "   $($pw.name) ($($pw.set_name))" -ForegroundColor Gray
     }
 }
 catch {
@@ -27,7 +27,7 @@ try {
     Write-Host "Found $($cards.data.Count) cards that cost {2}{R}" -ForegroundColor Green
     
     foreach ($card in $cards.data[0..4]) {
-        Write-Host "  • $($card.name) - $($card.oracle_text.Substring(0, [Math]::Min(50, $card.oracle_text.Length)))..." -ForegroundColor Gray
+        Write-Host "   $($card.name) - $($card.oracle_text.Substring(0, [Math]::Min(50, $card.oracle_text.Length)))..." -ForegroundColor Gray
     }
 }
 catch {
@@ -41,7 +41,7 @@ try {
     Write-Host "Found $($commanderCards.data.Count) Commander-legal cards" -ForegroundColor Green
     
     foreach ($card in $commanderCards.data[0..4]) {
-        Write-Host "  • $($card.name) (EDHREC Rank: $($card.edhrec_rank))" -ForegroundColor Gray
+        Write-Host "   $($card.name) (EDHREC Rank: $($card.edhrec_rank))" -ForegroundColor Gray
     }
 }
 catch {
@@ -55,7 +55,7 @@ try {
     Write-Host "Found $($mythics.data.Count) mythic rare cards" -ForegroundColor Green
     
     foreach ($card in $mythics.data[0..4]) {
-        Write-Host "  • $($card.name) ($($card.set_name))" -ForegroundColor Gray
+        Write-Host "   $($card.name) ($($card.set_name))" -ForegroundColor Gray
     }
 }
 catch {
@@ -69,7 +69,7 @@ try {
     Write-Host "Found $($drawCards.data.Count) cards that draw a card" -ForegroundColor Green
     
     foreach ($card in $drawCards.data[0..4]) {
-        Write-Host "  • $($card.name) (CMC: $($card.cmc))" -ForegroundColor Gray
+        Write-Host "   $($card.name) (CMC: $($card.cmc))" -ForegroundColor Gray
     }
 }
 catch {
