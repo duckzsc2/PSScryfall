@@ -43,3 +43,5 @@ coverage/
 examples/*.json
 tests/*.json
 **/output/*.json  
+
+PSScriptAnalyzerSettings.psd1
