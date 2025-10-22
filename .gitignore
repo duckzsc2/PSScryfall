@@ -1,0 +1,45 @@
+# PowerShell
+*.ps1.bak
+*.ps1.orig
+*.ps1.tmp
+
+# Build artifacts
+build/
+*.nupkg
+
+# IDE
+.vscode/settings.json
+.vscode/launch.json
+.vscode/extensions.json
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.temp
+
+# Module specific
+*.psm1.bak
+*.psd1.bak
+
+# Test results
+TestResults/
+*.trx
+
+# Coverage
+coverage/
+*.coverage
+
+# CSV and files
+*.csv
+
+# JSON output files (but allow config files)
+examples/*.json
+tests/*.json
+**/output/*.json  
