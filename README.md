@@ -7,6 +7,7 @@ Developed as my way of learning more about PowerShell.
 ## Features
 
 - **Card Search**: Search for Magic: The Gathering cards using various criteria
+- **Pagination Support**: Retrieve all results across multiple pages (not just the first 175)
 - **Card Lookup**: Get specific cards by name, ID, or other identifiers
 - **Autocomplete**: Get card name suggestions for autocomplete functionality
 - **Random Cards**: Retrieve random cards from the Scryfall database
@@ -50,6 +51,15 @@ Get-ScryfallCardRandom
 # Search for cards & display all available data for each card
 Search-ScryfallCard -Query "ft:jace" | Select-Object -ExpandProperty data
 
+# Get ALL results (not just first 175) using pagination
+Search-ScryfallCard -Query "t:creature" -AllPages
+
+# Get all results with a page limit to avoid excessive API calls
+Search-ScryfallCard -Query "t:instant" -AllPages -MaxPages 5
+
+# Use the dedicated pagination function
+Search-ScryfallCardAll -Query "t:artifact" -MaxPages 3
+
 # Eexport to CSV
 Search-ScryfallCard -Query "ft:jace" | Select-Object -ExpandProperty data | Export-Csv -NoTypeInformation -Path "jace_in_flavor_text.csv"
 
@@ -57,6 +67,37 @@ Search-ScryfallCard -Query "ft:jace" | Select-Object -ExpandProperty data | Expo
 Search-ScryfallCard -Query "ft:jace" | Select-Object -ExpandProperty data | ConvertTo-Json | Tee-Object -FilePath "jace_in_flavor_text.json"
 
 ```
+
+## Pagination Support
+
+The Scryfall API returns a maximum of 175 cards per page. To retrieve all results from large searches, the module provides two methods:
+
+### Method 1: Using -AllPages parameter
+```powershell
+# Get all creature cards (not just first 175)
+Search-ScryfallCard -Query "t:creature" -AllPages
+
+# Limit to first 5 pages to avoid excessive API calls
+Search-ScryfallCard -Query "t:instant" -AllPages -MaxPages 5
+```
+
+### Method 2: Using Search-ScryfallCardAll function
+```powershell
+# Get all artifact cards with progress reporting
+Search-ScryfallCardAll -Query "t:artifact" -MaxPages 3 -ProgressAction {
+    param($current, $total)
+    Write-Host "Fetching page $current of $total..."
+}
+
+# Get all results without page limit (use with caution)
+Search-ScryfallCardAll -Query "t:planeswalker"
+```
+
+### Important Notes
+- **API Rate Limits**: Be respectful of Scryfall's API. Use `MaxPages` parameter for large queries
+- **Performance**: Pagination makes multiple API calls, so it's slower than single-page requests
+- **Memory Usage**: Large result sets consume more memory
+- **Progress Reporting**: Use `ProgressAction` parameter to show progress for long-running searches
 
 ## Documentation
 

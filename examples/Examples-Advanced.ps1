@@ -78,3 +78,46 @@ catch {
 
 Write-Host "`nAdvanced examples completed!" -ForegroundColor Green
 Write-Host "`nFor more search syntax, visit: https://scryfall.com/docs/syntax" -ForegroundColor Yellow
+
+# Example 6: Pagination - Getting all results instead of just the first page
+Write-Host "`n6. Pagination Examples..." -ForegroundColor Cyan
+
+# Example 6a: Using Search-ScryfallCardAll to get all creature cards
+Write-Host "`n6a. Getting ALL creature cards (not just first 175)..." -ForegroundColor Cyan
+try {
+    $allCreatures = Search-ScryfallCardAll -Query "t:creature" -MaxPages 3 -ProgressAction { 
+        param($current, $total) 
+        Write-Host "   Fetching page $current of $total..." -ForegroundColor Gray 
+    }
+    Write-Host "Retrieved $($allCreatures.data.Count) creature cards from $($allCreatures.pages_retrieved) pages" -ForegroundColor Green
+    Write-Host "Total available: $($allCreatures.total_cards) cards" -ForegroundColor Yellow
+}
+catch {
+    Write-Host "Error: $_" -ForegroundColor Red
+}
+
+# Example 6b: Using -AllPages parameter with Search-ScryfallCard
+Write-Host "`n6b. Using -AllPages parameter with Search-ScryfallCard..." -ForegroundColor Cyan
+try {
+    $allInstants = Search-ScryfallCard -Query "t:instant" -AllPages -MaxPages 2
+    Write-Host "Retrieved $($allInstants.data.Count) instant cards from $($allInstants.pages_retrieved) pages" -ForegroundColor Green
+}
+catch {
+    Write-Host "Error: $_" -ForegroundColor Red
+}
+
+# Example 6c: Comparing single page vs all pages
+Write-Host "`n6c. Comparing single page vs all pages..." -ForegroundColor Cyan
+try {
+    $singlePage = Search-ScryfallCard -Query "t:artifact"
+    $allPages = Search-ScryfallCard -Query "t:artifact" -AllPages -MaxPages 2
+    
+    Write-Host "Single page result: $($singlePage.data.Count) cards" -ForegroundColor Yellow
+    Write-Host "All pages result: $($allPages.data.Count) cards" -ForegroundColor Yellow
+    Write-Host "Total available: $($allPages.total_cards) cards" -ForegroundColor Yellow
+}
+catch {
+    Write-Host "Error: $_" -ForegroundColor Red
+}
+
+Write-Host "`nPagination examples completed!" -ForegroundColor Green

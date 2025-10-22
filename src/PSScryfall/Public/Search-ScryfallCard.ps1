@@ -43,6 +43,14 @@
 .PARAMETER Page
     The page number to retrieve (default: 1).
 
+.PARAMETER AllPages
+    If specified, retrieves all pages of results automatically instead of just the specified page.
+    This will make multiple API calls to get all available results.
+
+.PARAMETER MaxPages
+    When using -AllPages, limits the maximum number of pages to retrieve. Use this to avoid
+    excessive API calls for very large result sets.
+
 .EXAMPLE
     PS C:\> Search-ScryfallCard -Query "t:creature o:flying"
     
@@ -57,6 +65,16 @@
     PS C:\> Search-ScryfallCard -Query "set:dom" -Unique "prints"
     
     Searches for all cards from Dominaria set, removing duplicates but keeping different printings.
+
+.EXAMPLE
+    PS C:\> Search-ScryfallCard -Query "t:creature" -AllPages
+    
+    Searches for all creature cards across all pages (not just the first 175).
+
+.EXAMPLE
+    PS C:\> Search-ScryfallCard -Query "cmc:1" -AllPages -MaxPages 3
+    
+    Searches for all 1-mana cost cards, limited to the first 3 pages (525 cards maximum).
 
 .NOTES
     The Scryfall search syntax documentation can be found at https://scryfall.com/docs/syntax
@@ -86,10 +104,32 @@ function Search-ScryfallCard {
         [switch]$IncludeExtras,
         
         [Parameter(Mandatory = $false)]
-        [int]$Page = 1
+        [int]$Page = 1,
+        
+        [Parameter(Mandatory = $false)]
+        [switch]$AllPages,
+        
+        [Parameter(Mandatory = $false)]
+        [int]$MaxPages = 0
     )
     
     try {
+        # If AllPages is specified, delegate to Search-ScryfallCardAll
+        if ($AllPages) {
+            Write-Verbose "AllPages specified, delegating to Search-ScryfallCardAll"
+            $params = @{
+                Query = $Query
+                MaxPages = $MaxPages
+            }
+            
+            if ($Unique) { $params.Unique = $Unique }
+            if ($Order) { $params.Order = $Order }
+            if ($Dir) { $params.Dir = $Dir }
+            if ($IncludeExtras) { $params.IncludeExtras = $true }
+            
+            return Search-ScryfallCardAll @params
+        }
+        
         $queryParams = @{
             q = $Query
             page = $Page

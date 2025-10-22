@@ -48,6 +48,7 @@ foreach ($class in $classFiles) {
 Export-ModuleMember -Function @(
     'Get-ScryfallCard',
     'Search-ScryfallCard',
+    'Search-ScryfallCardAll',
     'Get-ScryfallCardNamed',
     'Get-ScryfallCardAutocomplete',
     'Get-ScryfallCardRandom'

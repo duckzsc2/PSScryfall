@@ -30,6 +30,7 @@
     FunctionsToExport = @(
         'Get-ScryfallCard',
         'Search-ScryfallCard', 
+        'Search-ScryfallCardAll',
         'Get-ScryfallCardNamed',
         'Get-ScryfallCardAutocomplete',
         'Get-ScryfallCardRandom'
